@@ -18,7 +18,7 @@ Personal profile, interactive Curriculum Vitae (CV), and open-source project por
 - **Technical Skills Matrix**: Comprehensive categorization of languages (Rust, Python, Vala, C/C++, Shell, SQL, LaTeX), Linux systems & kernel adaptation, native GUI frameworks (GTK4, Libadwaita, WebKitGTK 6.0, Wayland, Vulkan), and bioinformatics competencies.
 - **Featured Open-Source Projects**: Filterable portfolio showcasing:
   - [`imladris` (v0.46.1)](https://github.com/Antux912012/imladris) ([Landing Page](https://antux912012.github.io/imladris/)): Flagship native Linux polyglot scientific workbench (`.qmd`, `.Rmd`, `.ipynb`, `.Rproj`) with **Elrond AI**, Arekyer Galaxy-to-Quarto Provenance Bridge, Elbereth ICH E9/CDISC clinical tooling, Nextflow/Snakemake support, and SHA-256 provenance lockfiles.
-  - [`Belfalas` (v1.0.2)](https://github.com/Antux912012/Belfalas): Native Linux presentation studio built for 2026 GTK4 & Pantheon DE HIG featuring Canvas, Web (Reveal.js), and Beamer (LaTeX/Poppler) engines with **Elrond AI** integration.
+  - [`Belfalas` (v1.0.3)](https://github.com/Antux912012/Belfalas): Native Linux presentation studio built for 2026 GTK4 & Pantheon DE HIG featuring Canvas, Web (Reveal.js), and Beamer (LaTeX/Poppler) engines with **Elrond AI** integration.
   - `sailfishos-xiaomi-libra`: Sailfish OS HADK port for Xiaomi Mi4c (Qualcomm Snapdragon 808 / MSM8992).
   - `mithrandir-rs` & `mithrandir`: Modern GNU/Linux cleaner, optimizer, telemetry and diagnostics in Rust & Python.
   - `Vingilot`: Lightweight, privacy-focused native web browser built with Libadwaita (GTK4), WebKitGTK 6.0, Wayland, and Vulkan.

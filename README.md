@@ -55,3 +55,9 @@ Then navigate to `http://localhost:8080` in your web browser.
 ## 📄 License
 
 This repository is open-source and licensed under the [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  <a href="https://lounge.ai/@antux912012"><img src="https://lounge.ai/api/badge/antux912012" alt="Antonio De Gaetano on AI Lounge" height="28"></a>
+</p>

@@ -4,251 +4,296 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Antonio De Gaetano</title>
-  <meta name="description" content="Antonio De Gaetano — Bioinformatics and GNU/Linux software development.">
-  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="Antonio De Gaetano — Bioinformatics, Structural Biology, and GNU/Linux Systems Development.">
+  <meta name="theme-color" content="#fafaf8">
   <link rel="icon" href="favicon.ico">
   <style>
     :root {
-      --bg: #f7f7f5;
-      --card: #ffffff;
-      --ink: #1a1d21;
-      --muted: #59606d;
-      --rule: #e2e4e8;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --radius: 12px;
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --ink: #16181d;
+      --muted: #5a6270;
+      --line: #e4e6eb;
+      --accent: #1e4b8f;
+      --accent-bg: #f0f4fa;
+      --radius: 10px;
+      --max: 960px;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-behavior: smooth;
-      scroll-snap-type: y proximity;
-    }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
-      text-align: center;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Centered sticky top bar */
     header.topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(247, 247, 245, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--rule);
+      background: rgba(250, 250, 248, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
     .topbar nav {
-      max-width: 960px;
+      max-width: var(--max);
       margin: 0 auto;
-      height: 52px;
-      padding: 0 20px;
+      height: 54px;
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 24px;
+      gap: 28px;
       font-size: 0.9rem;
     }
-    .topbar nav a { color: var(--muted); font-weight: 500; }
+    .topbar nav a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
     .topbar nav a:hover { color: var(--ink); text-decoration: none; }
 
-    /* Presentation slides */
-    section.slide {
-      scroll-snap-align: start;
-      min-height: calc(100svh - 52px);
-      max-width: 980px;
+    .container {
+      max-width: var(--max);
       margin: 0 auto;
-      padding: 64px 24px;
+      padding: 0 24px;
+    }
+
+    /* Balanced editorial hero */
+    .hero {
+      padding: 52px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .monogram {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid var(--rule);
     }
-    section.slide:last-of-type { border-bottom: none; }
-
-    h1, h2 {
+    h1 {
+      margin: 0 0 8px;
       font-family: Georgia, "Times New Roman", Times, serif;
-      letter-spacing: -0.015em;
-      margin: 0 0 12px;
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
     }
-    h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
-    h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); }
-
+    .role {
+      margin: 0 auto 12px;
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
     .lead {
-      max-width: 640px;
-      margin: 0 auto 24px;
+      max-width: 620px;
+      margin: 0 auto 22px;
       color: var(--muted);
-      font-size: 1.05rem;
+      font-size: 0.96rem;
     }
-
-    .profile-links {
+    .social-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin: 8px 0 28px;
+      gap: 10px;
     }
-    .btn {
+    .social-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 40px;
-      padding: 0 20px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-size: 0.87rem;
       font-weight: 600;
-      border: 1px solid var(--rule);
-      background: var(--card);
+      border: 1px solid var(--line);
+      background: var(--surface);
       color: var(--ink);
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
-    .btn:hover {
-      transform: translateY(-2px);
+    .social-link:hover {
       border-color: var(--accent);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      transform: translateY(-1px);
       text-decoration: none;
     }
-    .btn-primary {
+    .social-link.primary {
       background: var(--ink);
       border-color: var(--ink);
       color: #fff;
     }
-    .btn-primary:hover {
-      background: #2c313a;
-      border-color: #2c313a;
-      color: #fff;
+    .social-link.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
-    .scroll-hint {
-      margin-top: 24px;
-      font-size: 0.85rem;
+    /* Sections */
+    section.block {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    section.block:last-of-type { border-bottom: none; }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      margin: 0 auto 24px;
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
-    /* Interactive centered card grid */
-    .card-grid {
-      width: 100%;
-      max-width: 900px;
+    /* Symmetric 2x2 interactive grid */
+    .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      text-align: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      text-align: center;
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--rule);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 24px 22px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      height: 100%;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .card:hover, .card:focus-within {
-      transform: translateY(-4px);
+    .card:hover {
+      transform: translateY(-3px);
       border-color: var(--accent);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 10px 24px rgba(22, 24, 29, 0.06);
     }
     .card h3 {
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       font-family: Georgia, "Times New Roman", Times, serif;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
+      color: var(--ink);
     }
     .meta {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .card p {
       margin: 0 0 16px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--ink);
       flex: 1;
+      max-width: 38ch;
     }
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       margin-top: auto;
     }
     .card-actions a {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 6px;
-      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 5px;
+      background: var(--accent-bg);
       color: var(--accent);
       transition: background 0.15s ease;
     }
     .card-actions a:hover {
-      background: #dbeafe;
+      background: #dce6f5;
       text-decoration: none;
     }
 
     footer {
-      padding: 28px 20px 44px;
+      padding: 28px 24px 44px;
+      border-top: 1px solid var(--line);
+      text-align: center;
       font-size: 0.86rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: center;
-      gap: 16px;
+      align-items: center;
+      gap: 18px;
     }
 
-    @media (max-width: 600px) {
-      section.slide { padding: 48px 16px; min-height: auto; }
-      .topbar nav { gap: 14px; font-size: 0.84rem; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 38px 0 28px; }
+      .topbar nav { gap: 16px; font-size: 0.84rem; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <nav aria-label="Sections">
-      <a href="#intro">Home</a>
       <a href="#bioinformatics">Bioinformatics</a>
       <a href="#linux">GNU/Linux</a>
       <a href="#methods">Methods</a>
+      <a href="https://github.com/Antux912012">GitHub</a>
     </nav>
   </header>
 
-  <main>
-    <section id="intro" class="slide">
+  <main class="container">
+    <section class="hero">
+      <div class="monogram" aria-hidden="true">ADG</div>
       <h1>Antonio De Gaetano</h1>
+      <p class="role">Bioinformatics &middot; Structural Biology &middot; GNU/Linux Engineering</p>
       <p class="lead">
-        Bioinformatics &middot; Structural Biology &middot; GNU/Linux Systems Development
-      </p>
-      <p class="lead" style="font-size:0.96rem;">
         Open-source scientific software and native desktop tooling built with
         C/C++, Vala, Rust, Python 3.14, and GTK4/Libadwaita on GNOME 51.
       </p>
-      <div class="profile-links">
-        <a class="btn btn-primary" href="https://github.com/Antux912012">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/antonio-de-gaetano">LinkedIn</a>
-        <a class="btn" href="https://lounge.ai/@antux912012">AI Lounge</a>
-        <a class="btn" href="https://github.com/Antux912012/flatpark">FlatPark</a>
+      <div class="social-row">
+        <a class="social-link primary" href="https://github.com/Antux912012">GitHub</a>
+        <a class="social-link" href="https://www.linkedin.com/in/antonio-de-gaetano">LinkedIn</a>
+        <a class="social-link" href="https://lounge.ai/@antux912012">AI Lounge</a>
+        <a class="social-link" href="https://github.com/Antux912012/flatpark">FlatPark</a>
       </div>
-      <a class="scroll-hint" href="#bioinformatics">Scroll to explore &darr;</a>
     </section>
 
-    <section id="bioinformatics" class="slide">
+    <section id="bioinformatics" class="block">
+      <div class="eyebrow">Software &amp; Pipelines</div>
       <h2>Bioinformatics &amp; Scientific Computing</h2>
-      <p class="lead">Native applications, polyglot notebooks, and reproducible container pipelines.</p>
-      <div class="card-grid">
+      <p class="section-sub">Native visualization, polyglot notebooks, and reproducible container environments.</p>
+      <div class="grid-2">
         <article class="card">
           <h3>PyMOL-GTK</h3>
           <div class="meta">C++ / Python 3.14 / EGL &middot; v0.0.10</div>
-          <p>GTK4/Libadwaita port of Open-Source PyMOL with offscreen EGL OpenGL Compatibility bridge, DMA-BUF paths, and AlphaFold pLDDT colouring.</p>
+          <p>GTK4/Libadwaita port of Open-Source PyMOL with an offscreen EGL OpenGL Compatibility bridge, DMA-BUF paths, and AlphaFold pLDDT colouring.</p>
           <div class="card-actions">
             <a href="https://github.com/Antux912012/Pymol-gtk">Repository</a>
             <a href="https://github.com/Antux912012/Pymol-gtk/releases/tag/gnome51">Flatpak</a>
@@ -283,10 +328,11 @@
       </div>
     </section>
 
-    <section id="linux" class="slide">
+    <section id="linux" class="block">
+      <div class="eyebrow">Desktop &amp; Systems</div>
       <h2>GNU/Linux Systems &amp; Desktop Tools</h2>
-      <p class="lead">Compiled native applications engineered for GNOME 51 and reproducible Linux packaging.</p>
-      <div class="card-grid">
+      <p class="section-sub">Compiled native applications engineered for GNOME 51 and reproducible packaging.</p>
+      <div class="grid-2">
         <article class="card">
           <h3>Belfalas</h3>
           <div class="meta">Vala / GTK4 / Poppler &middot; v1.2.2</div>
@@ -326,10 +372,11 @@
       </div>
     </section>
 
-    <section id="methods" class="slide">
+    <section id="methods" class="block">
+      <div class="eyebrow">Technical Stack</div>
       <h2>Methods &amp; Tooling</h2>
-      <p class="lead">Core technologies across computational biology, desktop systems, and distribution.</p>
-      <div class="card-grid">
+      <p class="section-sub">Core languages, frameworks, and distribution infrastructure.</p>
+      <div class="grid-3">
         <article class="card">
           <h3>Computational Biology</h3>
           <div class="meta">Analysis &amp; Workflows</div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,42 +8,66 @@
   <meta name="theme-color" content="#2e3440">
   <link rel="icon" href="favicon.ico">
   <style>
-    /* Official Nord Palette */
-    :root {
-      --nord0: #2e3440;
-      --nord1: #3b4252;
-      --nord2: #434c5e;
-      --nord3: #4c566a;
-      --nord4: #d8dee9;
-      --nord5: #e5e9f0;
-      --nord6: #eceff4;
-      --nord7: #8fbcbb;
-      --nord8: #88c0d0;
-      --nord9: #81a1c1;
-      --nord10: #5e81ac;
+    /* Official Nord Palette — Dark (Polar Night) default */
+    :root, [data-theme="dark"] {
+      --bg: #2e3440;
+      --header-bg: rgba(46, 52, 64, 0.92);
+      --surface: #3b4252;
+      --surface-alt: #434c5e;
+      --border: #4c566a;
+      --ink: #eceff4;
+      --text: #d8dee9;
+      --muted: #b8c2d1;
+      --frost-teal: #8fbcbb;
+      --frost: #88c0d0;
+      --frost-blue: #81a1c1;
+      --frost-deep: #5e81ac;
+      --btn-primary-bg: #5e81ac;
+      --btn-primary-ink: #eceff4;
+      --shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
       --radius: 10px;
       --max: 960px;
     }
+    /* Official Nord Palette — Light (Snow Storm) */
+    [data-theme="light"] {
+      --bg: #eceff4;
+      --header-bg: rgba(236, 239, 244, 0.92);
+      --surface: #f7f9fb;
+      --surface-alt: #e5e9f0;
+      --border: #cfd6e2;
+      --ink: #2e3440;
+      --text: #3b4252;
+      --muted: #4c566a;
+      --frost-teal: #4c7c7b;
+      --frost: #436a92;
+      --frost-blue: #4c6c8e;
+      --frost-deep: #5e81ac;
+      --btn-primary-bg: #2e3440;
+      --btn-primary-ink: #eceff4;
+      --shadow: 0 10px 24px rgba(46, 52, 64, 0.08);
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--nord0);
-      color: var(--nord4);
+      background: var(--bg);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    a { color: var(--nord8); text-decoration: none; }
+    a { color: var(--frost); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
     header.topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(46, 52, 64, 0.92);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--nord2);
+      border-bottom: 1px solid var(--surface-alt);
     }
     .topbar nav {
       max-width: var(--max);
@@ -53,16 +77,29 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      gap: 24px;
       font-size: 0.9rem;
     }
     .topbar nav a {
-      color: var(--nord4);
-      opacity: 0.82;
+      color: var(--muted);
       font-weight: 500;
-      transition: color 0.15s ease, opacity 0.15s ease;
+      transition: color 0.15s ease;
     }
-    .topbar nav a:hover { color: var(--nord8); opacity: 1; text-decoration: none; }
+    .topbar nav a:hover { color: var(--frost); text-decoration: none; }
+
+    .theme-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .theme-btn:hover { border-color: var(--frost); background: var(--surface-alt); }
 
     .container {
       max-width: var(--max);
@@ -70,11 +107,10 @@
       padding: 0 24px;
     }
 
-    /* Balanced editorial hero with photo */
     .hero {
       padding: 50px 0 36px;
       text-align: center;
-      border-bottom: 1px solid var(--nord2);
+      border-bottom: 1px solid var(--surface-alt);
     }
     .avatar {
       width: 96px;
@@ -83,8 +119,8 @@
       border-radius: 50%;
       object-fit: cover;
       display: block;
-      border: 3px solid var(--nord8);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      border: 3px solid var(--frost);
+      box-shadow: var(--shadow);
     }
     h1 {
       margin: 0 0 8px;
@@ -93,19 +129,18 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
-      color: var(--nord6);
+      color: var(--ink);
     }
     .role {
       margin: 0 auto 12px;
       font-size: 1rem;
-      color: var(--nord8);
+      color: var(--frost);
       font-weight: 500;
     }
     .lead {
       max-width: 620px;
       margin: 0 auto 22px;
-      color: var(--nord4);
-      opacity: 0.88;
+      color: var(--muted);
       font-size: 0.96rem;
     }
     .social-row {
@@ -123,32 +158,30 @@
       border-radius: 6px;
       font-size: 0.87rem;
       font-weight: 600;
-      border: 1px solid var(--nord3);
-      background: var(--nord1);
-      color: var(--nord5);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
       transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
     }
     .social-link:hover {
-      border-color: var(--nord8);
-      background: var(--nord2);
+      border-color: var(--frost);
+      background: var(--surface-alt);
       transform: translateY(-1px);
       text-decoration: none;
     }
     .social-link.primary {
-      background: var(--nord10);
-      border-color: var(--nord10);
-      color: var(--nord6);
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
     }
     .social-link.primary:hover {
-      background: var(--nord9);
-      border-color: var(--nord9);
-      color: var(--nord0);
+      opacity: 0.92;
+      color: var(--btn-primary-ink);
     }
 
-    /* Sections */
     section.block {
       padding: 40px 0;
-      border-bottom: 1px solid var(--nord2);
+      border-bottom: 1px solid var(--surface-alt);
       text-align: center;
     }
     section.block:last-of-type { border-bottom: none; }
@@ -157,7 +190,7 @@
       font-size: 0.74rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--nord9);
+      color: var(--frost-blue);
       margin-bottom: 6px;
     }
     h2 {
@@ -166,13 +199,12 @@
       font-size: 1.55rem;
       font-weight: 700;
       letter-spacing: -0.015em;
-      color: var(--nord6);
+      color: var(--ink);
     }
     .section-sub {
       margin: 0 auto 24px;
       max-width: 580px;
-      color: var(--nord4);
-      opacity: 0.8;
+      color: var(--muted);
       font-size: 0.94rem;
     }
 
@@ -189,8 +221,8 @@
       text-align: center;
     }
     .card {
-      background: var(--nord1);
-      border: 1px solid var(--nord2);
+      background: var(--surface);
+      border: 1px solid var(--surface-alt);
       border-radius: var(--radius);
       padding: 22px 20px;
       display: flex;
@@ -201,25 +233,25 @@
     }
     .card:hover {
       transform: translateY(-3px);
-      border-color: var(--nord8);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      border-color: var(--frost);
+      box-shadow: var(--shadow);
     }
     .card h3 {
       margin: 0 0 4px;
       font-family: Georgia, "Times New Roman", Times, serif;
       font-size: 1.12rem;
-      color: var(--nord6);
+      color: var(--ink);
     }
     .meta {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.76rem;
-      color: var(--nord7);
+      color: var(--frost-teal);
       margin-bottom: 10px;
     }
     .card p {
       margin: 0 0 16px;
       font-size: 0.9rem;
-      color: var(--nord4);
+      color: var(--text);
       flex: 1;
       max-width: 38ch;
     }
@@ -231,29 +263,28 @@
       margin-top: auto;
     }
     .card-actions a {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 5px;
-      background: var(--nord2);
-      color: var(--nord8);
-      border: 1px solid var(--nord3);
+      background: var(--surface-alt);
+      color: var(--frost);
+      border: 1px solid var(--border);
       transition: background 0.15s ease, color 0.15s ease;
     }
     .card-actions a:hover {
-      background: var(--nord10);
-      color: var(--nord6);
-      border-color: var(--nord10);
+      background: var(--frost-deep);
+      color: #eceff4;
+      border-color: var(--frost-deep);
       text-decoration: none;
     }
 
     footer {
-      padding: 28px 24px 44px;
-      border-top: 1px solid var(--nord2);
+      padding: 28px 24px 88px;
+      border-top: 1px solid var(--surface-alt);
       text-align: center;
       font-size: 0.86rem;
-      color: var(--nord4);
-      opacity: 0.82;
+      color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -261,10 +292,55 @@
       gap: 18px;
     }
 
+    /* EU GDPR / ePrivacy Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text);
+      text-align: left;
+    }
+    .cookie-banner[hidden] { display: none; }
+    .cookie-text { flex: 1; min-width: 220px; }
+    .cookie-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cookie-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+    .cookie-btn.accept {
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+    }
+
     @media (max-width: 720px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .hero { padding: 36px 0 28px; }
-      .topbar nav { gap: 16px; font-size: 0.84rem; }
+      .topbar nav { gap: 12px; font-size: 0.82rem; padding: 0 12px; }
+      .cookie-banner { flex-direction: column; align-items: stretch; text-align: center; }
+      .cookie-actions { justify-content: center; }
     }
   </style>
 </head>
@@ -275,6 +351,7 @@
       <a href="#linux">GNU/Linux</a>
       <a href="#methods">Methods</a>
       <a href="https://github.com/Antux912012">GitHub</a>
+      <button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle light and dark theme">Light</button>
     </nav>
   </header>
 
@@ -307,6 +384,7 @@
           <div class="card-actions">
             <a href="https://github.com/Antux912012/Pymol-gtk">Repository</a>
             <a href="https://github.com/Antux912012/Pymol-gtk/releases/tag/gnome51">Flatpak</a>
+            <a href="https://snapcraft.io/pymol-gtk">Snapcraft</a>
           </div>
         </article>
         <article class="card">
@@ -316,6 +394,7 @@
           <div class="card-actions">
             <a href="https://antux912012.github.io/imladris/">Docs</a>
             <a href="https://github.com/Antux912012/imladris/releases/tag/v0.49.3-gnome51">Flatpak</a>
+            <a href="https://snapcraft.io/imladris">Snapcraft</a>
             <a href="https://github.com/Antux912012/imladris-on-web">Web</a>
           </div>
         </article>
@@ -350,6 +429,7 @@
           <div class="card-actions">
             <a href="https://github.com/Antux912012/Belfalas">Repository</a>
             <a href="https://github.com/Antux912012/Belfalas/releases/tag/v1.2.1-gnome51">Flatpak</a>
+            <a href="https://snapcraft.io/belfalas">Snapcraft</a>
           </div>
         </article>
         <article class="card">
@@ -359,6 +439,7 @@
           <div class="card-actions">
             <a href="https://github.com/Antux912012/RecGo">Repository</a>
             <a href="https://github.com/Antux912012/RecGo/releases/tag/v0.4.0-gnome51">Flatpak</a>
+            <a href="https://snapcraft.io/rec-go">Snapcraft</a>
           </div>
         </article>
         <article class="card">
@@ -368,6 +449,7 @@
           <div class="card-actions">
             <a href="https://github.com/Antux912012/mithrandir">Repository</a>
             <a href="https://github.com/Antux912012/mithrandir/releases/tag/v1.7.1-gnome51">Flatpak</a>
+            <a href="https://snapcraft.io/mithrandir">Snapcraft</a>
           </div>
         </article>
         <article class="card">
@@ -377,6 +459,7 @@
           <div class="card-actions">
             <a href="https://github.com/Antux912012/debian-cachy-os-kernel-updater">Repository</a>
             <a href="https://github.com/Antux912012/debian-cachy-os-kernel-updater/releases/tag/gnome51">Flatpak</a>
+            <a href="https://snapcraft.io/cachy-deb-updater">Snapcraft</a>
           </div>
         </article>
       </div>
@@ -412,5 +495,71 @@
     <a href="https://www.linkedin.com/in/antonio-de-gaetano">LinkedIn</a>
     <a href="https://lounge.ai/@antux912012">AI Lounge</a>
   </footer>
+
+  <aside id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie preferences" hidden>
+    <div class="cookie-text">
+      <strong>Privacy Notice (EU GDPR / ePrivacy):</strong>
+      This static site uses no analytics or tracking cookies. With your consent, local storage is used solely to remember your light/dark theme preference.
+    </div>
+    <div class="cookie-actions">
+      <button type="button" id="cookieReject" class="cookie-btn">Reject</button>
+      <button type="button" id="cookieAccept" class="cookie-btn accept">Accept</button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      var CONSENT_KEY = "adg_storage_consent";
+      var THEME_KEY = "adg_theme";
+      var root = document.documentElement;
+      var btn = document.getElementById("themeToggle");
+      var banner = document.getElementById("cookieBanner");
+
+      function applyTheme(t) {
+        root.setAttribute("data-theme", t);
+        btn.textContent = t === "dark" ? "Light" : "Dark";
+        var meta = document.querySelector("meta[name=theme-color]");
+        if (meta) meta.setAttribute("content", t === "dark" ? "#2e3440" : "#eceff4");
+      }
+
+      var consent = null;
+      try { consent = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+
+      if (consent === "accepted") {
+        try {
+          var saved = localStorage.getItem(THEME_KEY);
+          if (saved === "light" || saved === "dark") applyTheme(saved);
+        } catch (e) {}
+      } else if (!consent) {
+        banner.hidden = false;
+      }
+
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          if (localStorage.getItem(CONSENT_KEY) === "accepted") {
+            localStorage.setItem(THEME_KEY, next);
+          }
+        } catch (e) {}
+      });
+
+      document.getElementById("cookieAccept").addEventListener("click", function () {
+        try {
+          localStorage.setItem(CONSENT_KEY, "accepted");
+          localStorage.setItem(THEME_KEY, root.getAttribute("data-theme"));
+        } catch (e) {}
+        banner.hidden = true;
+      });
+
+      document.getElementById("cookieReject").addEventListener("click", function () {
+        try {
+          localStorage.removeItem(THEME_KEY);
+          localStorage.setItem(CONSENT_KEY, "rejected");
+        } catch (e) {}
+        banner.hidden = true;
+      });
+    })();
+  </script>
 </body>
 </html>

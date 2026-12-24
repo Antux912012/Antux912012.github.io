@@ -1,0 +1,21 @@
+# Antonio De Gaetano
+
+> Open-source Bioinformatics, Structural Biology, and native GNU/Linux systems software developer. Builds compiled desktop tooling and reproducible pipelines on GNOME 51, GTK4/Libadwaita, Python 3.14, Vala, Rust, and C++.
+
+## Profiles
+- GitHub: https://github.com/Antux912012
+- LinkedIn: https://www.linkedin.com/in/antonio-de-gaetano
+- AI Lounge: https://lounge.ai/@antux912012
+- FlatPark Hub: https://github.com/Antux912012/flatpark
+
+## Bioinformatics & Scientific Computing
+- [PyMOL-GTK v0.0.10](https://github.com/Antux912012/Pymol-gtk): Community GTK4/Libadwaita port of Open-Source PyMOL on Python 3.14 with EGL OpenGL Compatibility bridge, DMA-BUF paths, and AlphaFold pLDDT colouring. Flatpak: https://github.com/Antux912012/Pymol-gtk/releases/tag/gnome51 | Snap: https://snapcraft.io/pymol-gtk
+- [Imladris v0.49.4](https://antux912012.github.io/imladris/): Native Vala + GTK4 scientific workbench for polyglot notebooks (.qmd, .Rmd, .ipynb) with Galaxy, AlphaFold DB, UniProtKB, Ensembl, and SHA-256 provenance. Flatpak: https://github.com/Antux912012/imladris/releases/tag/v0.49.3-gnome51 | Snap: https://snapcraft.io/imladris | Web: https://github.com/Antux912012/imladris-on-web
+- [Arda Bioscience Pod](https://github.com/Antux912012/arda-bioscience-pod): Reproducible Fedora Podman container bundling SRA-Toolkit, FastQC, STAR, Salmon, Samtools, Nextflow, Snakemake, R/Bioconductor, and Scanpy.
+- [Kepler OS](https://github.com/Antux912012/kepler-os): Immutable x86-64-v3 OSTree GNU/Linux distribution for computational biology workstations.
+
+## GNU/Linux Desktop & Systems
+- [Belfalas v1.2.2](https://github.com/Antux912012/Belfalas): Native GTK4/Libadwaita presentation studio (Canvas, Reveal.js, LaTeX Beamer). Flatpak: https://github.com/Antux912012/Belfalas/releases/tag/v1.2.1-gnome51 | Snap: https://snapcraft.io/belfalas
+- [RecGo v0.4.1](https://github.com/Antux912012/RecGo): Hardware-accelerated Wayland screen, window, and V4L2 webcam recorder (PipeWire, GStreamer). Flatpak: https://github.com/Antux912012/RecGo/releases/tag/v0.4.0-gnome51 | Snap: https://snapcraft.io/rec-go
+- [Mithrandir v1.7.2](https://github.com/Antux912012/mithrandir): System diagnostics and maintenance utility in Rust + GTK4/Libadwaita. Flatpak: https://github.com/Antux912012/mithrandir/releases/tag/v1.7.1-gnome51 | Snap: https://snapcraft.io/mithrandir
+- [debian-cachy-os-kernel-updater v1.2.6](https://github.com/Antux912012/debian-cachy-os-kernel-updater): GTK4 utility for managing CachyOS kernels on Debian systems. Flatpak: https://github.com/Antux912012/debian-cachy-os-kernel-updater/releases/tag/gnome51 | Snap: https://snapcraft.io/cachy-deb-updater

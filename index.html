@@ -3,362 +3,283 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Antonio De Gaetano — Bioinformatics &amp; GNU/Linux Engineering</title>
-  <meta name="description" content="Antonio De Gaetano — Open-source Bioinformatics, Structural Biology, and native GNU/Linux software engineered with GNOME 51, GTK4/Libadwaita, Python 3.14, Vala, Rust, and C++.">
-  <meta property="og:title" content="Antonio De Gaetano — Bioinformatics &amp; GNU/Linux Engineering">
-  <meta property="og:description" content="Open-source Bioinformatics, Structural Biology, and native GNU/Linux desktop &amp; container tooling.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0d1117">
+  <title>Antonio De Gaetano</title>
+  <meta name="description" content="Antonio De Gaetano — Bioinformatics and GNU/Linux software development.">
+  <meta name="theme-color" content="#fdfdfc">
   <link rel="icon" href="favicon.ico">
   <style>
     :root {
-      --bg: #0b0f14;
-      --surface: #121821;
-      --surface-2: #17202c;
-      --border: #253142;
-      --border-hover: #3b82f6;
-      --text: #e6edf3;
-      --muted: #9aa7b8;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
-      --radius: 14px;
-      --max: 1120px;
+      --bg: #fdfdfc;
+      --ink: #1b1d21;
+      --muted: #525866;
+      --rule: #e2e4e8;
+      --link: #1d4ed8;
+      --link-hover: #1e3a8a;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Ubuntu, sans-serif;
-      background:
-        radial-gradient(900px 500px at 15% -10%, rgba(59, 130, 246, 0.18), transparent 60%),
-        radial-gradient(700px 420px at 88% 0%, rgba(34, 197, 94, 0.10), transparent 55%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
     }
-    a { color: inherit; text-decoration: none; }
-    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-
-    /* Nav */
+    .page {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
     header {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 15, 20, 0.82);
-      border-bottom: 1px solid rgba(37, 49, 66, 0.7);
-    }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
-    }
-    .brand { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; }
-    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.92rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-
-    /* Hero */
-    .hero { padding: 80px 0 56px; text-align: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: var(--green-soft); color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      font-size: 0.82rem; font-weight: 600; margin-bottom: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 32px;
     }
     h1 {
-      margin: 0 auto 14px;
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      line-height: 1.1; letter-spacing: -0.03em;
+      margin: 0 0 6px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
-    .subtitle {
-      margin: 0 auto 28px; max-width: 720px;
-      font-size: clamp(1.02rem, 2vw, 1.2rem); color: var(--muted);
+    .role {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 1rem;
     }
-    .cta-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-      gap: 12px; margin-bottom: 22px;
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.94rem;
     }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      height: 42px; padding: 0 20px; border-radius: 10px;
-      font-size: 0.92rem; font-weight: 600; border: 1px solid var(--border);
-      background: var(--surface); color: var(--text);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--border-hover); background: var(--surface-2); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-primary:hover { background: #2563eb; border-color: #2563eb; }
-    .badge-row { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
-
-    /* Sections */
-    section { padding: 48px 0; }
-    .section-head { margin-bottom: 28px; }
-    .section-head h2 { margin: 0 0 8px; font-size: 1.65rem; letter-spacing: -0.02em; }
-    .section-head p { margin: 0; color: var(--muted); max-width: 680px; }
-
-    /* Cards Grid */
-    .grid {
+    a:hover { color: var(--link-hover); }
+    h2 {
+      margin: 36px 0 12px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+    p { margin: 0 0 16px; }
+    ul.software {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    ul.software li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    ul.software li:last-child { border-bottom: none; }
+    .proj-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .proj-title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .proj-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .proj-desc {
+      margin: 0 0 6px;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+    .proj-links {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .proj-links a { margin-right: 12px; }
+    .methods {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px 24px;
+      margin-top: 8px;
     }
-    .card {
-      display: flex; flex-direction: column; height: 100%;
-      padding: 22px; border-radius: var(--radius);
-      background: var(--surface); border: 1px solid var(--border);
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    .methods h3 {
+      margin: 0 0 4px;
+      font-size: 0.92rem;
+      font-weight: 600;
     }
-    .card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    .methods p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
-    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-    .card h3 { margin: 0; font-size: 1.12rem; }
-    .tag {
-      font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px;
-      background: var(--accent-soft); color: #93c5fd; white-space: nowrap;
-    }
-    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.93rem; flex: 1; }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-    .card-actions a {
-      font-size: 0.85rem; font-weight: 600; color: #93c5fd;
-      padding: 5px 10px; border-radius: 8px; background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-    }
-    .card-actions a:hover { background: rgba(59, 130, 246, 0.2); }
-
-    /* Stack Pills */
-    .stack-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;
-    }
-    .stack-box {
-      padding: 20px; border-radius: var(--radius);
-      background: var(--surface); border: 1px solid var(--border);
-    }
-    .stack-box h3 { margin: 0 0 12px; font-size: 1rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      font-size: 0.8rem; padding: 5px 10px; border-radius: 8px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-    }
-
     footer {
-      margin-top: 40px; padding: 28px 0 40px;
-      border-top: 1px solid var(--border);
-      color: var(--muted); font-size: 0.88rem;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .footer-links a:hover { color: var(--text); }
-
-    @media (max-width: 640px) {
-      .hero { padding: 56px 0 40px; }
-      .nav-links { gap: 12px; font-size: 0.85rem; }
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.86rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">Antonio De Gaetano</a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#bioinformatics">Bioinformatics</a>
-        <a href="#linux">GNU/Linux</a>
-        <a href="#stack">Stack</a>
-        <a href="https://github.com/Antux912012" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="pill">GNOME 51 &middot; Python 3.14 &middot; Open Source</div>
+  <div class="page">
+    <header>
       <h1>Antonio De Gaetano</h1>
-      <p class="subtitle">
-        Bioinformatics, structural biology, and native GNU/Linux software engineering.
-        Building fast, reproducible scientific tools with GTK4/Libadwaita, C/C++, Vala, Rust, and Python 3.14.
-      </p>
-      <div class="cta-row">
-        <a href="https://github.com/Antux912012" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile</a>
-        <a href="https://www.linkedin.com/in/antonio-de-gaetano" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn</a>
-        <a href="https://github.com/Antux912012/flatpark" target="_blank" rel="noopener noreferrer" class="btn">FlatPark Hub</a>
-      </div>
-      <div class="badge-row">
-        <a href="https://lounge.ai/@antux912012" target="_blank" rel="noopener noreferrer">
-          <img src="https://lounge.ai/api/badge/antux912012" alt="Antonio De Gaetano on AI Lounge" height="28">
-        </a>
-      </div>
-    </section>
+      <p class="role">Bioinformatics &middot; Structural Biology &middot; GNU/Linux Systems Development</p>
+      <nav class="links" aria-label="Profiles">
+        <a href="https://github.com/Antux912012">GitHub</a>
+        <a href="https://www.linkedin.com/in/antonio-de-gaetano">LinkedIn</a>
+        <a href="https://lounge.ai/@antux912012">AI Lounge</a>
+      </nav>
+    </header>
 
-    <section id="bioinformatics">
-      <div class="section-head">
-        <h2>Bioinformatics &amp; Scientific Computing</h2>
-        <p>Native desktop tools, polyglot notebooks, and reproducible container pipelines for computational biology and clinical R&amp;D.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <h3>PyMOL-GTK</h3>
-            <span class="tag">v0.0.10 &middot; GNOME 51</span>
-          </div>
-          <p>Community GTK4/Libadwaita port of Open-Source PyMOL on Python 3.14 with offscreen EGL OpenGL Compatibility bridge, DMA-BUF fast paths, AlphaFold pLDDT palettes, and built-in MCP server.</p>
-          <div class="card-actions">
-            <a href="https://github.com/Antux912012/Pymol-gtk" target="_blank" rel="noopener noreferrer">Source</a>
-            <a href="https://github.com/Antux912012/Pymol-gtk/releases/tag/gnome51" target="_blank" rel="noopener noreferrer">GNOME 51 Flatpak</a>
-          </div>
-        </article>
+    <main>
+      <section>
+        <h2>Research &amp; Engineering Focus</h2>
+        <p>
+          I develop open-source software for computational biology, molecular visualization,
+          and reproducible scientific computing on GNU/Linux. My work favours compiled native
+          interfaces (C/C++, Vala, Rust, GTK4/Libadwaita on GNOME 51) and reproducible
+          packaging (Flatpak, Snap, Debian/RPM, Podman containers) over heavy runtime stacks.
+        </p>
+      </section>
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Imladris</h3>
-            <span class="tag">v0.49.4 &middot; GNOME 51</span>
-          </div>
-          <p>Native Vala + GTK4/Libadwaita scientific workbench for polyglot notebooks (.qmd, .Rmd, .ipynb) with Galaxy, AlphaFold DB, UniProtKB, Ensembl, ICH E9/CDISC workflows, and SHA-256 provenance.</p>
-          <div class="card-actions">
-            <a href="https://antux912012.github.io/imladris/" target="_blank" rel="noopener noreferrer">Landing Page</a>
-            <a href="https://github.com/Antux912012/imladris/releases/tag/v0.49.3-gnome51" target="_blank" rel="noopener noreferrer">Flatpak</a>
-            <a href="https://github.com/Antux912012/imladris-on-web" target="_blank" rel="noopener noreferrer">Web Sister</a>
-          </div>
-        </article>
+      <section>
+        <h2>Bioinformatics Software</h2>
+        <ul class="software">
+          <li>
+            <div class="proj-head">
+              <span class="proj-title">PyMOL-GTK</span>
+              <span class="proj-meta">C++ / Python 3.14 / EGL / GTK4 &middot; v0.0.10</span>
+            </div>
+            <p class="proj-desc">Community GTK4/Libadwaita port of Open-Source PyMOL using an offscreen EGL OpenGL Compatibility bridge, DMA-BUF texture fast paths, and AlphaFold pLDDT colouring.</p>
+            <div class="proj-links">
+              <a href="https://github.com/Antux912012/Pymol-gtk">Repository</a>
+              <a href="https://github.com/Antux912012/Pymol-gtk/releases/tag/gnome51">Flatpak (GNOME 51)</a>
+            </div>
+          </li>
+          <li>
+            <div class="proj-head">
+              <span class="proj-title">Imladris</span>
+              <span class="proj-meta">Vala / GTK4 / Quarto / R &amp; Python &middot; v0.49.4</span>
+            </div>
+            <p class="proj-desc">Desktop scientific workbench for polyglot literate notebooks (.qmd, .Rmd, .ipynb) with Galaxy, AlphaFold DB, UniProtKB, Ensembl, and SHA-256 provenance tracking.</p>
+            <div class="proj-links">
+              <a href="https://antux912012.github.io/imladris/">Documentation</a>
+              <a href="https://github.com/Antux912012/imladris/releases/tag/v0.49.3-gnome51">Flatpak (GNOME 51)</a>
+              <a href="https://github.com/Antux912012/imladris-on-web">Web Edition</a>
+            </div>
+          </li>
+          <li>
+            <div class="proj-head">
+              <span class="proj-title">Arda Bioscience Pod</span>
+              <span class="proj-meta">Podman / Fedora / Nextflow / Snakemake</span>
+            </div>
+            <p class="proj-desc">Reproducible container environment bundling SRA-Toolkit, FastQC, STAR, Salmon, Samtools, R/Bioconductor, and Scanpy.</p>
+            <div class="proj-links">
+              <a href="https://github.com/Antux912012/arda-bioscience-pod">Repository</a>
+            </div>
+          </li>
+          <li>
+            <div class="proj-head">
+              <span class="proj-title">Kepler OS</span>
+              <span class="proj-meta">OSTree / x86-64-v3</span>
+            </div>
+            <p class="proj-desc">Immutable GNU/Linux distribution designed for reproducible computational biology workstations.</p>
+            <div class="proj-links">
+              <a href="https://github.com/Antux912012/kepler-os">Repository</a>
+            </div>
+          </li>
+        </ul>
+      </section>
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Arda Bioscience Pod</h3>
-            <span class="tag">Containers</span>
-          </div>
-          <p>Reproducible Fedora-based bioinformatics container shipping SRA-Toolkit, FastQC, STAR, Salmon, Samtools, Nextflow, Snakemake, R/Bioconductor, and Scanpy.</p>
-          <div class="card-actions">
-            <a href="https://github.com/Antux912012/arda-bioscience-pod" target="_blank" rel="noopener noreferrer">Source</a>
-          </div>
-        </article>
+      <section>
+        <h2>GNU/Linux Systems &amp; Desktop Tools</h2>
+        <ul class="software">
+          <li>
+            <div class="proj-head">
+              <span class="proj-title">Belfalas</span>
+              <span class="proj-meta">Vala / GTK4 / Poppler &middot; v1.2.2</span>
+            </div>
+            <p class="proj-desc">Presentation tool supporting native Canvas, Reveal.js, and LaTeX Beamer outputs.</p>
+            <div class="proj-links">
+              <a href="https://github.com/Antux912012/Belfalas">Repository</a>
+              <a href="https://github.com/Antux912012/Belfalas/releases/tag/v1.2.1-gnome51">Flatpak (GNOME 51)</a>
+            </div>
+          </li>
+          <li>
+            <div class="proj-head">
+              <span class="proj-title">RecGo</span>
+              <span class="proj-meta">Vala / PipeWire / GStreamer &middot; v0.4.1</span>
+            </div>
+            <p class="proj-desc">Wayland screen, window, and V4L2 camera recorder with hardware-accelerated encoding.</p>
+            <div class="proj-links">
+              <a href="https://github.com/Antux912012/RecGo">Repository</a>
+              <a href="https://github.com/Antux912012/RecGo/releases/tag/v0.4.0-gnome51">Flatpak (GNOME 51)</a>
+            </div>
+          </li>
+          <li>
+            <div class="proj-head">
+              <span class="proj-title">Mithrandir</span>
+              <span class="proj-meta">Rust / GTK4 / Libadwaita &middot; v1.7.2</span>
+            </div>
+            <p class="proj-desc">System diagnostics and maintenance utility for GNOME desktops.</p>
+            <div class="proj-links">
+              <a href="https://github.com/Antux912012/mithrandir">Repository</a>
+              <a href="https://github.com/Antux912012/mithrandir/releases/tag/v1.7.1-gnome51">Flatpak (GNOME 51)</a>
+            </div>
+          </li>
+          <li>
+            <div class="proj-head">
+              <span class="proj-title">debian-cachy-os-kernel-updater</span>
+              <span class="proj-meta">Python 3.14 / GTK4 &middot; v1.2.6</span>
+            </div>
+            <p class="proj-desc">Desktop utility for managing CachyOS kernel releases on Debian systems.</p>
+            <div class="proj-links">
+              <a href="https://github.com/Antux912012/debian-cachy-os-kernel-updater">Repository</a>
+              <a href="https://github.com/Antux912012/debian-cachy-os-kernel-updater/releases/tag/gnome51">Flatpak (GNOME 51)</a>
+            </div>
+          </li>
+        </ul>
+      </section>
 
-        <article class="card">
-          <div class="card-top">
-            <h3>Kepler OS</h3>
-            <span class="tag">OSTree</span>
+      <section>
+        <h2>Methods &amp; Tooling</h2>
+        <div class="methods">
+          <div>
+            <h3>Computational Biology</h3>
+            <p>Python 3.14, NumPy, Pandas, R, Bioconductor, PyMOL, Scanpy, Nextflow, Snakemake, Quarto, Galaxy API.</p>
           </div>
-          <p>Immutable x86-64-v3 OSTree GNU/Linux distribution tailored for reproducible computational biology and scientific workstation workflows.</p>
-          <div class="card-actions">
-            <a href="https://github.com/Antux912012/kepler-os" target="_blank" rel="noopener noreferrer">Source</a>
+          <div>
+            <h3>Systems Programming</h3>
+            <p>C, C++, Vala, Rust, Go, GTK4, Libadwaita, GNOME 51, EGL/OpenGL, PipeWire, GStreamer.</p>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="linux">
-      <div class="section-head">
-        <h2>GNU/Linux Systems &amp; Desktop Engineering</h2>
-        <p>Low-overhead native GNOME applications and packaging infrastructure built with Vala, Rust, C/C++, Flatpak, Snap, .deb, and .rpm.</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-top">
-            <h3>Belfalas</h3>
-            <span class="tag">v1.2.2 &middot; GNOME 51</span>
-          </div>
-          <p>Native GTK4/Libadwaita presentation studio with Canvas, Reveal.js Web, and LaTeX Beamer engines built on Vala and Poppler.</p>
-          <div class="card-actions">
-            <a href="https://github.com/Antux912012/Belfalas" target="_blank" rel="noopener noreferrer">Source</a>
-            <a href="https://github.com/Antux912012/Belfalas/releases/tag/v1.2.1-gnome51" target="_blank" rel="noopener noreferrer">Flatpak</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>RecGo</h3>
-            <span class="tag">v0.4.1 &middot; GNOME 51</span>
-          </div>
-          <p>Hardware-accelerated Wayland screen, window, and V4L2 webcam recorder powered by PipeWire, GStreamer, and VA-API/Vulkan/OpenGL.</p>
-          <div class="card-actions">
-            <a href="https://github.com/Antux912012/RecGo" target="_blank" rel="noopener noreferrer">Source</a>
-            <a href="https://github.com/Antux912012/RecGo/releases/tag/v0.4.0-gnome51" target="_blank" rel="noopener noreferrer">Flatpak</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Mithrandir</h3>
-            <span class="tag">v1.7.2 &middot; Rust</span>
-          </div>
-          <p>System optimizer, diagnostics utility, and hardware monitor engineered in Rust with GTK4 and Libadwaita on GNOME 51.</p>
-          <div class="card-actions">
-            <a href="https://github.com/Antux912012/mithrandir" target="_blank" rel="noopener noreferrer">Source</a>
-            <a href="https://github.com/Antux912012/mithrandir/releases/tag/v1.7.1-gnome51" target="_blank" rel="noopener noreferrer">Flatpak</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <h3>debian-cachy-os-kernel-updater</h3>
-            <span class="tag">v1.2.6 &middot; GNOME 51</span>
-          </div>
-          <p>GTK4/Libadwaita desktop utility for installing and updating CachyOS kernels on Debian systems, running on Python 3.14.</p>
-          <div class="card-actions">
-            <a href="https://github.com/Antux912012/debian-cachy-os-kernel-updater" target="_blank" rel="noopener noreferrer">Source</a>
-            <a href="https://github.com/Antux912012/debian-cachy-os-kernel-updater/releases/tag/gnome51" target="_blank" rel="noopener noreferrer">Flatpak</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="stack">
-      <div class="section-head">
-        <h2>Core Stack</h2>
-        <p>Focused on reproducible computation, compiled native performance, and open packaging.</p>
-      </div>
-      <div class="stack-grid">
-        <div class="stack-box">
-          <h3>Bioinformatics &amp; Data</h3>
-          <div class="chips">
-            <span class="chip">Python 3.14</span>
-            <span class="chip">NumPy / Pandas</span>
-            <span class="chip">Bioconductor / R</span>
-            <span class="chip">PyMOL</span>
-            <span class="chip">Scanpy</span>
-            <span class="chip">Nextflow</span>
-            <span class="chip">Snakemake</span>
-            <span class="chip">Quarto</span>
-            <span class="chip">Galaxy API</span>
+          <div>
+            <h3>Distribution</h3>
+            <p>Flatpak, Snap, .deb, .rpm, AUR, Podman, OSTree, GitHub Actions.</p>
           </div>
         </div>
-        <div class="stack-box">
-          <h3>Systems &amp; Desktop</h3>
-          <div class="chips">
-            <span class="chip">C / C++</span>
-            <span class="chip">Vala</span>
-            <span class="chip">Rust</span>
-            <span class="chip">Go</span>
-            <span class="chip">GTK4 / Libadwaita</span>
-            <span class="chip">GNOME 51</span>
-            <span class="chip">EGL / OpenGL</span>
-            <span class="chip">PipeWire / GStreamer</span>
-          </div>
-        </div>
-        <div class="stack-box">
-          <h3>Packaging &amp; Infra</h3>
-          <div class="chips">
-            <span class="chip">Flatpak</span>
-            <span class="chip">Snap</span>
-            <span class="chip">.deb / .rpm / AUR</span>
-            <span class="chip">Podman</span>
-            <span class="chip">OSTree</span>
-            <span class="chip">GitHub Actions</span>
-            <span class="chip">coreboot</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="container">
-    <span>&copy; 2026 Antonio De Gaetano</span>
-    <div class="footer-links">
-      <a href="https://github.com/Antux912012" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.linkedin.com/in/antonio-de-gaetano" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://lounge.ai/@antux912012" target="_blank" rel="noopener noreferrer">AI Lounge</a>
-    </div>
-  </footer>
+    <footer>
+      <span>&copy; 2026 Antonio De Gaetano</span>
+      <span><a href="https://github.com/Antux912012/flatpark">FlatPark</a></span>
+    </footer>
+  </div>
 </body>
 </html>
